@@ -141,6 +141,7 @@
     initWorkspaceTabs();
     initJournalPanel();
     initGeneralLedgerPanel();
+    initAccountStatementPanel();
     initSMMPanel();
     initIncomeStatementPanel();
     initBalanceSheetPanel();

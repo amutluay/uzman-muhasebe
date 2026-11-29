@@ -832,6 +832,25 @@
   .journal-actions button{padding:7px 10px; font-size:12px;}
   .journal-message{font-size:12px; color:var(--danger); margin-bottom:12px;}
   .journal-message:empty{display:none;}
+  .account-statement-filters{display:grid; grid-template-columns:minmax(180px,1fr) 145px 145px; gap:8px; align-items:end;}
+  .account-statement-filters label{min-width:0; margin:0; font-size:12px;}
+  .account-statement-filters input,.account-statement-filters select{display:block; width:100%; min-width:0; height:30px; margin-top:4px; padding:4px 8px; border-radius:7px; font-size:12px;}
+  .account-statement-note{font-size:11px; line-height:1.5; margin:8px 0 12px;}
+  .account-statement-scroll{max-width:100%; overflow-x:auto; border:1px solid var(--line); border-radius:8px;}
+  .account-statement-table{width:100%; min-width:680px; margin:0; border-collapse:collapse; table-layout:auto; border-radius:0;}
+  .account-statement-table th,.account-statement-table td{padding:7px 9px; border:1px solid #dce4ee; font-size:12px; background:#fff; font-weight:400;}
+  .account-statement-table thead th{font-weight:700; background:#e9eff6; text-align:left;}
+  .account-statement-table thead tr:last-child th{white-space:nowrap;}
+  .account-statement-table .statement-account-title{background:#f5f8fc; white-space:normal; overflow-wrap:anywhere;}
+  .account-statement-table .statement-number{text-align:right; white-space:nowrap; width:1%; font-variant-numeric:tabular-nums;}
+  .account-statement-table .statement-side{text-align:center; width:1%;}
+  .account-statement-table td:first-child,.account-statement-table td:nth-child(2){white-space:nowrap; width:1%;}
+  .account-statement-table .statement-description{overflow-wrap:anywhere; min-width:140px;}
+  .account-statement-table tfoot th,.account-statement-table tfoot td{font-weight:700; background:#f5f8fc;}
+  .account-statement-table [data-statement-voucher]{cursor:pointer;}
+  .account-statement-table [data-statement-voucher]:hover td{background:#eaf3ff;}
+  .account-statement-table [data-statement-voucher]:focus-visible{outline:2px solid #195ba8; outline-offset:-2px;}
+  @media(max-width:600px){.account-statement-filters{grid-template-columns:repeat(2,minmax(0,1fr));}.account-statement-filters label:first-child{grid-column:1/-1;}}
   .journal-scroll{overflow-x:auto; max-width:100%;}
   .journal-list{display:grid; gap:16px; min-width:600px;}
   .journal-entry{overflow:hidden; border:1px solid var(--line); border-radius:10px; background:#fff; cursor:pointer;}
@@ -1008,6 +1027,17 @@
   .bulk-print-layout .bulk-balance-grid .bulk-data-table th,.bulk-print-layout .bulk-balance-grid .bulk-data-table td{font-size:8pt; padding:1mm;}
   .bulk-balance-warning{font-size:8pt; color:#9a3412; margin:2mm 0;}
   @media print{
+    body.account-statement-printing{margin:0; background:#fff;}
+    body.account-statement-printing > :not(#accountStatementPrintRoot){display:none !important;}
+    body.account-statement-printing #accountStatementPrintRoot{display:block !important; print-color-adjust:exact; -webkit-print-color-adjust:exact;}
+    #accountStatementPrintRoot h1{font-size:16pt; margin:0 0 4mm;}
+    #accountStatementPrintRoot .account-statement-table{min-width:0; width:100%;}
+    #accountStatementPrintRoot .account-statement-table th,#accountStatementPrintRoot .account-statement-table td{font-size:9pt; padding:1.5mm;}
+    #accountStatementPrintRoot .account-statement-table thead{display:table-header-group;}
+    #accountStatementPrintRoot .account-statement-table tfoot{display:table-row-group;}
+    #accountStatementPrintRoot .account-statement-table tr{break-inside:avoid;}
+    #accountStatementPrintRoot .statement-description{min-width:0;}
+    .statement-print-range{font-size:9pt; margin:0 0 3mm;}
     body.income-statement-printing{margin:0; background:#fff;}
     body.income-statement-printing > :not(#incomeStatementPrintRoot){display:none !important;}
     body.income-statement-printing #incomeStatementPrintRoot{display:block !important; print-color-adjust:exact; -webkit-print-color-adjust:exact;}

@@ -52,8 +52,9 @@ for(const variant of ['split','single']){
     const app=runtime(variant);
     app.nodes.get('mzFrom').value='2026-12-01';app.nodes.get('mzTo').value='2026-12-31';
     assert.equal(app.evaluate('getIncomeStatementData().result'),300000);
-    app.evaluate("let opened='';openReportInNewTab=(title,html)=>{opened=title+html};openIncomeStatementAccount('600')");
-    assert.match(app.evaluate('opened'),/Hesap Ekstresi/);assert.match(app.evaluate('opened'),/3\.000,00/);
+    assert.equal(app.evaluate("getAccountStatement('600').creditTotal"),300000);
+    app.evaluate("let opened='';openAccountStatement=code=>{opened=code};openIncomeStatementAccount('600')");
+    assert.equal(app.evaluate('opened'),'600');
     app.evaluate("opened='';openIncomeStatementAccount('770')");assert.equal(app.evaluate('opened'),'');
     assert.equal(app.nodes.get('mzFrom').value,'2026-12-01');assert.equal(app.nodes.get('mzTo').value,'2026-12-31');
   });

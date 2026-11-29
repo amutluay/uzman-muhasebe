@@ -60,7 +60,7 @@ function renderIncomeStatementPanel(){
 
 function openIncomeStatementAccount(code){
   if (!getIncomeStatementData().rows.some(row => row.code === code)) return;
-  openReportInNewTab('Hesap Ekstresi', makeLedgerReportHTML(code, { includeChildren:true }));
+  return openAccountStatement(code);
 }
 
 function buildIncomeStatementPrintHTML(report, { showDetails = false } = {}){

@@ -90,7 +90,7 @@ for (const variant of Object.keys(variants)) {
 }
 
 for (const expression of [
-  "makeLedgerReportHTML('153.01')", 'makeIncomeReportHTML()',
+  'makeIncomeReportHTML()',
 ]) {
   test(`Rapor eşdeğerliği: ${expression}`, () => {
     const original = runtime('original').evaluate(expression);

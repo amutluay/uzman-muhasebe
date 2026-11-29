@@ -14,7 +14,7 @@ function highlightMizanSelection(){
 function openMizanAccount(code){
   if (!code) return;
   const range=getMizanDateRangeFromFilters();
-  openReportInNewTab('Hesap Ekstresi', makeLedgerReportHTML(code, range));
+  return openAccountStatement(code, range);
 }
 
 function getMizanDateRangeFromFilters(){

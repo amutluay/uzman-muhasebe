@@ -175,6 +175,7 @@
     if (selected.id === 'tab-mizan') updateMizanLayout();
     if (selected.id === 'tab-journal') renderJournalPanel();
     if (selected.id === 'tab-general-ledger') renderGeneralLedgerPanel();
+    if (selected.id === 'tab-account-statement') renderAccountStatementPanel();
     if (selected.id === 'tab-smm') refreshSMMPanel();
     if (selected.id === 'tab-income-statement') renderIncomeStatementPanel();
     if (selected.id === 'tab-balance-sheet') renderBalanceSheetPanel();

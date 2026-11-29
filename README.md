@@ -6,13 +6,15 @@ Genel muhasebe kayıtları, mali tablolar ve SMM stok kartı için tarayıcıda 
 
 Program kullanıcı girişi istemeden doğrudan yeni fiş ekranıyla açılır. Tarih, fiş numarası ve iki boş satır hazırdır; yedek hatırlatıcısı açılışta otomatik başlar.
 
-Üstteki Fiş Girişi, Hesap Planı, Mizan, Yevmiye Defteri, Büyük Defter, SMM, Gelir Tablosu, Bilanço, Hatalar ve Uyarılar, Toplu Yazdır ve Ayarlar sekmeleri ilgili çalışma alanını açar. Sekme değiştirirken fiş taslağı ve filtreler korunur. Sekmeler arasında sağ/sol ok, Home ve End tuşlarıyla da gezilebilir.
+Üstteki Fiş Girişi, Hesap Planı, Mizan, Yevmiye Defteri, Büyük Defter, Hesap Ekstresi, SMM, Gelir Tablosu, Bilanço, Hatalar ve Uyarılar, Toplu Yazdır ve Ayarlar sekmeleri ilgili çalışma alanını açar. Sekme değiştirirken fiş taslağı ve filtreler korunur. Sekmeler arasında sağ/sol ok, Home ve End tuşlarıyla da gezilebilir.
 
 Fiş Girişi ekranında ayrı bir fiş yazdırma menüsü bulunmaz.
 
 Yevmiye Defteri kayıtlı fişleri tarih ve fiş numarasına göre listeler. Kayda çift tıklayarak veya Enter ile fişi salt okunur açabilirsiniz. Yazdır1 ve Yazdır2, A4 üzerinde tek ve çift sütun düzenlerini hazırlar.
 
 Büyük Defter hareket gören her hesap için borç/alacak hareketlerini, toplamları ve bakiyeyi T hesabı kartında gösterir. Alt hesaplar ayrı kartlardadır. M ile başlayan fiş numarasına tıklayarak kaydı açabilir, Yazdır ile A4 çift sütun çıktısı alabilirsiniz.
+
+Hesap Ekstresi sekmesinde hareket gören hesap seçilir; tarih sıralı hareketler, borç/alacak, işleyen bakiye, taraf ve toplamlar gösterilir. Ana hesaplarda alt hesap hareketleri de kapsanır. Tarihler boşken tüm kayıtlar kullanılır. Mizan, Bilanço ve Gelir Tablosu hesaplarına çift tıklamak veya Enter ile açmak bu sekmeye geçer; yeni pencere açılmaz. Mizan tarih aralığı ekstreye taşınır; Bilanço ve Gelir Tablosu tüm kayıtları açar. Ekstre satırına çift tıklamak veya Enter ile açmak ilgili fişin ön izlemesine gider; kaydedilmemiş taslak varsa önce onay istenir. Yazdır, seçili hesabın ve tarih aralığının A4 çıktısını hazırlar.
 
 Gelir Tablosu sekmesi, tüm kayıtlı 6xx hareketlerini ana hesaplarda toplayarak başlangıçta Hesap ve TL Tutar sütunlarını gösterir. Borç/Alacak Detay Göster kutucuğu Borç ve Alacak sütunlarını açar; yazdırma seçilen görünümü kullanır. Referanstaki beş kademeli kâr/zarar düzeni kullanılır. Hesap satırında çift tıklama/Enter ekstreyi açar; Yazdır A4 çıktı hazırlar. 7xx hesapları otomatik aktarılmaz.
 

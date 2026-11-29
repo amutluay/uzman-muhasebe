@@ -112,7 +112,7 @@ function renderBalanceSheetPanel(){
 function openBalanceSheetAccount(code){
   const report = getBalanceSheetData();
   if (!report.assets.concat(report.liabilities).some(row => row.code === code)) return;
-  openReportInNewTab('Hesap Ekstresi', makeLedgerReportHTML(code, { includeChildren:true }));
+  return openAccountStatement(code);
 }
 
 function buildBalanceSheetPrintHTML(report, mode){

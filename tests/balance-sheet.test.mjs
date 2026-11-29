@@ -87,12 +87,9 @@ for (const variant of ['split','single']){
   test(`${variant}: bilançodan ekstre alt hesapları ve tüm tarihleri kapsar`, () => {
     const app=runtime(variant);
     app.nodes.get('mzFrom').value='2026-12-01';
-    assert.doesNotMatch(app.evaluate("makeLedgerReportHTML('153')"),/Örnek işlem/);
-    const html=app.evaluate("makeLedgerReportHTML('153',{includeChildren:true})");
-    assert.match(html,/1\.000,00/);assert.match(html,/2\.000,00/);
-    app.evaluate("let opened='';openReportInNewTab=(title,html)=>{opened=title+html};openBalanceSheetAccount('153')");
-    assert.match(app.evaluate('opened'),/Hesap Ekstresi/);
-    assert.match(app.evaluate('opened'),/3\.000,00/);
+    assert.equal(app.evaluate("getAccountStatement('153').debitTotal"),300000);
+    app.evaluate("let opened='';openAccountStatement=code=>{opened=code};openBalanceSheetAccount('153')");
+    assert.equal(app.evaluate('opened'),'153');
     app.evaluate("opened='';openBalanceSheetAccount('59')");
     assert.equal(app.evaluate('opened'),'');
     assert.equal(app.nodes.get('mzFrom').value,'2026-12-01');

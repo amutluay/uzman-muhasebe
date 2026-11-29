@@ -1,4 +1,4 @@
-  // ---------- Diğer sekmelerin ortak ekstre ve yazdırma yardımcıları ----------
+  // ---------- Diğer sekmelerin ortak finansal hesaplama ve yazdırma yardımcıları ----------
   function escapeHTML(s){ return String(s)
    .replace(/&/g,'&amp;').replace(/</g,'&lt;')
    .replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;'); }
@@ -28,18 +28,7 @@
   .voucher-separator td { border: none; height: 10px; border-bottom: 1px solid #ccc; }
   .warn { background:#fff1f2; }
   .warn td { color:#991b1b; }
-  tr.ledger-row{cursor:pointer;}
-  tr.ledger-row:hover{background:#e0f2fe;}
-  .ledger-tip{margin-top:8px; font-size:12px; color:var(--muted);}
 
-  /* "Açıklama" sütunu: başlık ve hücreler class="desc-col" */
-  th.desc-col, td.desc-col{
-    width:220px;          /* ihtiyacına göre 200–280px arası oynatabilirsin */
-    max-width:220px;
-    white-space:nowrap;
-    overflow:hidden;
-    text-overflow:ellipsis;
-  }
   .report-top{
     display:flex;
     align-items:flex-start;
@@ -74,127 +63,6 @@
     if(to && d>to) return false;
     return true;
   }
-  // ---------- Raporlar ----------
-  function makeLedgerReportHTML(accountCode, { from = null, to = null, includeChildren = false } = {}){
-    if(!accountCode) return `<p>Lütfen hesap seçin.</p>`;
-    const accMeta = ACCOUNTS.find(a=>a.code===accountCode) || {name:'', side: 'B'};
-    const items = [];
-    DB.vouchers.forEach(v=>{
-      const vd = parseDateInput(ymd(v.date));
-      if(!inRange(vd, from, to)) return;
-      (v.lines||[]).forEach(ln=>{
-        if(String(ln.account)===accountCode || (includeChildren && String(ln.account).startsWith(accountCode + '.'))){
-          items.push({
-            tarih:dmyFromISO(v.date), isoDate: ymd(v.date), no:String(v.no||''), acik: ln.desc||v.desc||'',
-            borc: toNum(ln.debit), alacak: toNum(ln.credit), miktar: toNum(ln.quantity)
-          });
-        }
-      });
-    });
-    // Fiş numarasına göre sırala
-    items.sort((a,b)=>Number(a.no) - Number(b.no) || a.isoDate.localeCompare(b.isoDate));
-    
-    let balance = 0; // borç (+), alacak (-)
-    let qtyBalance = 0;
-    const accSide = accMeta.side;
-
-    const trs = items.map(it=>{
-      balance += it.borc - it.alacak;
-      const side = balance>=0 ? 'B' : 'A';
-      const balAbs = Math.abs(balance);
-
-      const voucherNo = it.no != null ? String(it.no) : '';
-      const key = (it.isoDate && voucherNo.trim()) ? `${it.isoDate}|${voucherNo}` : '';
-      const hasKey = Boolean(key);
-      const rowClass = hasKey ? ' class="ledger-row"' : '';
-      const rowDataAttr = hasKey ? ` data-voucher-key="${escapeHTML(key)}"` : '';
-      const rowTitleAttr = hasKey ? ' title="Fişi ana ekranda açmak için çift tıklayın."' : '';
-
-      // Miktar bakiyesini hesapla
-      if (it.miktar !== 0) {
-        if (accSide === 'B') {
-          if (it.borc > 0) qtyBalance += it.miktar; else qtyBalance -= it.miktar;
-        } else { // side === 'A'
-          if (it.alacak > 0) qtyBalance += it.miktar; else qtyBalance -= it.miktar;
-        }
-      }
-
-      return `<tr${rowClass}${rowDataAttr}${rowTitleAttr}>
-        <td>${escapeHTML(it.tarih)}</td>
-        <td>${escapeHTML(it.no)}</td>
-        <td class="desc-col">${escapeHTML(it.acik)}</td>
-        <td class="right">${fmtNoZero(it.borc)}</td>
-        <td class="right">${fmtNoZero(it.alacak)}</td>
-        <td class="right">${fmtNoZero(balAbs)}</td>
-        <td>${side}</td>
-        <td class="right">${fmtNoZero(it.miktar)}</td>
-        <td class="right">${fmtNoZero(qtyBalance)}</td>
-      </tr>`;
-    }).join('');
-    const totals = items.reduce((s,r)=>{s.d+=r.borc; s.c+=r.alacak; s.q+=r.miktar; return s;}, {d:0,c:0,q:0});
-    const sideEnd = balance>=0 ? 'B' : 'A';
-    return `
-      <div><b>Hesap:</b> ${escapeHTML(accountCode + ' ' + (accMeta.name||''))}</div>
-      <table>
-        <thead>
-          <tr>
-            <th style="width:100px">Tarih</th>
-            <th style="width:60px">Fiş No</th>
-            <th class="desc-col">Açıklama</th>
-            <th style="width:100px" class="right">Borç</th>
-            <th style="width:100px" class="right">Alacak</th>
-            <th style="width:120px" class="right">İşleyen Bakiye</th>
-            <th style="width:50px">Taraf</th>
-            <th style="width:100px" class="right">Miktar</th>
-            <th style="width:120px" class="right">Miktar Bakiye</th>
-          </tr>
-        </thead>
-        <tbody>${trs || '<tr><td colspan="9">Hareket bulunamadı.</td></tr>'}</tbody>
-        <tfoot>
-          <tr>
-            <th colspan="3" class="right">TOPLAM</th>
-            <th class="right">${fmtNoZero(totals.d)}</th>
-            <th class="right">${fmtNoZero(totals.c)}</th>
-            <th class="right">${fmtNoZero(Math.abs(balance))}</th>
-            <th>${sideEnd}</th>
-            <th class="right">${fmtNoZero(totals.q)}</th>
-            <th class="right">${fmtNoZero(qtyBalance)}</th>
-          </tr>
-        </tfoot>
-      </table>
-      <p class="ledger-tip">İpucu: Satırı çift tıklayarak ilgili fişi ana ekranda görüntüleyebilirsiniz.</p>
-      <script>
-        (function(){
-          const rows = document.querySelectorAll('tr[data-voucher-key]');
-          function sendToMain(key){
-            if (!key || !window.opener || window.opener.closed) return;
-            try{
-              window.opener.postMessage({ type: 'ledger-open-voucher', key: key }, '*');
-              window.opener.focus();
-              setTimeout(()=>{ try{ window.close(); }catch{} }, 30);
-            }catch(err){
-              console.error('Fiş isteği iletilemedi:', err);
-            }
-          }
-          rows.forEach(function(row){
-            row.style.cursor = 'pointer';
-            row.addEventListener('dblclick', function(){
-              const key = row.getAttribute('data-voucher-key');
-              sendToMain(key);
-            });
-          });
-
-          window.addEventListener('message', function(event){
-            const data = event.data;
-            if (!data || typeof data !== 'object') return;
-            if (data.type === 'ledger-open-voucher-result' && data.status === 'error' && data.message){
-              alert(data.message);
-            }
-          });
-        })();
-      <\/script>`;
-  }
-
 function makeIncomeReportHTML({ from = null, to = null } = {}){
 
   // 6 ile başlayan hesaplar için net bakiye (Alacak - Borç).

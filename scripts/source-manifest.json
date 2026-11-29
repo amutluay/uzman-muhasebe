@@ -14,6 +14,7 @@
       "assets/js/reports.js",
       "assets/js/journal.js",
       "assets/js/general-ledger.js",
+      "assets/js/account-statement.js",
       "assets/js/smm-engine.js",
       "assets/js/smm.js",
       "assets/js/income-statement.js",

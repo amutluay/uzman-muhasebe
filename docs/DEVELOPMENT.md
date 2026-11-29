@@ -1,5 +1,13 @@
 # Geliştirme notları
 
+## Program içi hesap ekstresi
+
+`account-statement.js`, Mini Muhasebe referansındaki hesap seçimi, tarih/fiş sırası, borç/alacak, işleyen bakiye, taraf ve yazdırmayı program içindeki Hesap Ekstresi sekmesinde sunar. Ana/ara hesaplar nokta sınırıyla alt hesap hareketlerini kapsar; tutar ve bakiye kuruş cinsinden toplanır. Tarihler boşken tüm kayıtlar, doluyken kapsayıcı tarih aralığı kullanılır. Mizan kendi aralığını taşır; Bilanço/Gelir Tablosu aralığı temizleyerek tüm kayıtları açar. Sekme geçişi fiş taslağını değiştirmez. Satırdan fişe dönüş mevcut `openReferencedVoucher` üzerinden taslak onayı ve salt okunur ön izleme kullanır.
+
+Eski `makeLedgerReportHTML`, açılır ekstre sayfası ve `ledger-open-voucher` pencere mesajlaşması kaldırıldı. Mizan yazdırması için ortak `openReportInNewTab` korunur. Ekstre baskısı mevcut baskı kilidini ve geçici baskı kökünü kullanır; kapanış, engellenme ve hata durumlarında temizlenir. Yeni script kaynak manifestine ve tek HTML üretimine dahildir.
+
+Otomatik kontroller sıralama, açıklama yedeği, kuruş bakiyesi ve B/A değişimi, ana/ara/alt hesap kapsamı, tarih sınırları, boş/geçersiz aralık, kayıt/taslak koruması, ekranlar arası geçiş, fişe dönüş, HTML kaçışları ve baskı yaşam döngüsünü kapsar. `npm run verify`: 312 test. Tarayıcıda bölünmüş ve tek HTML sürümlerinde hesap seçimi, üç kaynak ekrandan geçiş ve ekstreden fiş ön izlemesine dönüş doğrulandı; pencere sayısı değişmedi.
+
 ## Mizan sekmesinin sırası
 
 29 Kasım 2026: Mizan sekmesi Hesap Planı’nın hemen sonrasına taşındı. Kimlikler ve panel bağlantıları korunur; klavye geçişleri DOM sırasını kullandığından yeni görsel sırayı izler. Hesaplama ve veri işlevleri değiştirilmedi.
@@ -249,8 +257,9 @@ Bu tercih, mevcut global fonksiyonları, inline olayları ve başlatma sırasın
 | `assets/js/accounting.js` | Yansıtma hesabı, tutar/tarih dönüşümleri ve fiş saklama yardımcıları |
 | `assets/js/vouchers.js` | Para maskesi, fiş satırları, doğrulama, dengeleme durumu, kaydetme/yükleme ve rapordan fişe dönüş |
 | `assets/js/mizan.js` | Mizan, filtreler, uyarılar ve sütun genişlikleri |
-| `assets/js/reports.js` | Diğer sekmelerin ortak ekstre, finansal hesaplama ve yazdırma yardımcıları |
+| `assets/js/reports.js` | Diğer sekmelerin ortak finansal hesaplama ve yazdırma yardımcıları |
 | `assets/js/journal.js` | Yevmiye kayıt kartları, fişe geçiş ve A4 baskı sayfalaması |
+| `assets/js/account-statement.js` | Program içi hesap ekstresi, tarih filtreleri, fişe geçiş ve A4 baskı |
 | `assets/js/general-ledger.js` | Büyük Defter T hesapları, hareket bağlantıları ve baskı düzeni |
 | `assets/js/smm-engine.js` | Salt okunur stok hareketleri, açılış katmanları, altı maliyet kombinasyonu ve kontroller |
 | `assets/js/smm.js` | SMM hesap seçimi, mal eşleştirmesi, stok kartı, katman ayrıntıları ve fişe geçiş |
@@ -298,7 +307,7 @@ Fiş TSV yedeği bütün uygulama durumunun tam yedeği değildir. Tüm hesap pl
 
 ## Doğrulama kaydı
 
-`npm run verify` içinde 299 test bulunur. İlk 31 kontrol orijinal, bölünmüş ve yeniden üretilmiş tek HTML sürümlerini karşılaştırır. Ayrıca 44 KDV, 20 yevmiye/fişe geçiş, 14 Büyük Defter, 18 Toplu Yazdır, 16 fiş silme, 8 girişsiz yedek, 18 Bilanço 14 Gelir Tablosu 62 SMM ve 26 SMM şablon kontrolü vardır. Ayrıca 2 ortak ekstre ve 26 Ayarlar kontrolü bulunur.
+`npm run verify` içinde 312 test bulunur. İlk 30 kontrol orijinal, bölünmüş ve yeniden üretilmiş tek HTML sürümlerini karşılaştırır. Ayrıca 44 KDV, 20 yevmiye/fişe geçiş, 14 Büyük Defter, 18 Toplu Yazdır, 16 fiş silme, 8 girişsiz yedek, 18 Bilanço 14 Gelir Tablosu 62 SMM ve 26 SMM şablon kontrolü vardır. Ayrıca 14 Hesap Ekstresi, 2 mizan–ekstre geçişi ve 26 Ayarlar kontrolü bulunur.
 
 - Türkçe/ABD tutar girişi ve tarih dönüşümü.
 - Hesap ailesi toplamları, bakiye, ana/alt hesap hareket kısıtları.
@@ -307,7 +316,7 @@ Fiş TSV yedeği bütün uygulama durumunun tam yedeği değildir. Tüm hesap pl
 - Dengesiz/çift taraflı fiş reddi, tarih değiştirerek güncelleme ve kayıt kimliği.
 - Var olan fiş/alt hesapların yüklenmesi, eski oluşturulma zamanlarının tamamlanması.
 - Alt hesaplı TSV fiş dışa/içe aktarımında veri eşdeğerliği.
-- İki ortak çıktı üreticisinin orijinalle aynı HTML çıktısı, bilanço kaynak tutarlarının eşdeğerliği ve açık tarih aralığı.
+- Ortak gelir çıktısının orijinalle aynı HTML çıktısı, bilanço kaynak tutarlarının eşdeğerliği ve açık tarih aralığı.
 
 Bu testler Node.js içinde bellek içi saklama ve sınırlı DOM sınırları kullanır; ekran başlatma olaylarını çalıştırmaz.
 Tarayıcı kontrolleri ayrıca yapılır. Örnek fişler, test kullanıcısı ve tutarlar yerel test verisidir.
