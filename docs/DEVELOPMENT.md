@@ -1,5 +1,11 @@
 # Geliştirme notları
 
+## Hesap Planı miktar ayrıntıları
+
+Miktar (Ayrıntı) Göster kutucuğu başlangıçta gizli Miktar ve Miktar Bakiye başlık/hücrelerini birlikte açar. Miktar hareket miktarlarının toplamını, Miktar Bakiye hesabın normal tarafına göre net miktarı gösterir; yön kuralları Mizan ile uyumludur. Mevcut hiyerarşik para toplamları `getCoaBalances` içine taşındı ve miktarlar aynı ağaçta alt hesaplardan birer kez toplanır. Para bakiyesi, ters bakiye, arama ve seçim işlevleri korunur. Kutucuk durumu DOM içinde kalır; veri anahtarı/yedek biçimi değişmez. Yeni sütunlar içeriğe göre ölçülür; dar görünümde yatay kaydırma listenin içinde kalır.
+
+Dört yeni kontrol para toplamlarının eşdeğerliğini, borç/alacak yönünü, iadeleri, negatif net miktarı ve çok seviyeli alt hesapları doğrular. `npm run verify`: 316 test. Örnek verilerle bölünmüş ve tek HTML sürümlerinde başlangıçta gizlenme, açma/kapatma, arama/sekme geçişlerinde seçimin korunması, 32,00 toplam–8,00 net miktar ve 594 pikselde sayfa dışına taşmama kontrol edildi. Tarayıcı hatası yok.
+
 ## Program içi hesap ekstresi
 
 `account-statement.js`, Mini Muhasebe referansındaki hesap seçimi, tarih/fiş sırası, borç/alacak, işleyen bakiye, taraf ve yazdırmayı program içindeki Hesap Ekstresi sekmesinde sunar. Ana/ara hesaplar nokta sınırıyla alt hesap hareketlerini kapsar; tutar ve bakiye kuruş cinsinden toplanır. Tarihler boşken tüm kayıtlar, doluyken kapsayıcı tarih aralığı kullanılır. Mizan kendi aralığını taşır; Bilanço/Gelir Tablosu aralığı temizleyerek tüm kayıtları açar. Sekme geçişi fiş taslağını değiştirmez. Satırdan fişe dönüş mevcut `openReferencedVoucher` üzerinden taslak onayı ve salt okunur ön izleme kullanır.
@@ -307,7 +313,7 @@ Fiş TSV yedeği bütün uygulama durumunun tam yedeği değildir. Tüm hesap pl
 
 ## Doğrulama kaydı
 
-`npm run verify` içinde 312 test bulunur. İlk 30 kontrol orijinal, bölünmüş ve yeniden üretilmiş tek HTML sürümlerini karşılaştırır. Ayrıca 44 KDV, 20 yevmiye/fişe geçiş, 14 Büyük Defter, 18 Toplu Yazdır, 16 fiş silme, 8 girişsiz yedek, 18 Bilanço 14 Gelir Tablosu 62 SMM ve 26 SMM şablon kontrolü vardır. Ayrıca 14 Hesap Ekstresi, 2 mizan–ekstre geçişi ve 26 Ayarlar kontrolü bulunur.
+`npm run verify` içinde 316 test bulunur. İlk 30 kontrol orijinal, bölünmüş ve yeniden üretilmiş tek HTML sürümlerini karşılaştırır. Ayrıca 44 KDV, 20 yevmiye/fişe geçiş, 14 Büyük Defter, 18 Toplu Yazdır, 16 fiş silme, 8 girişsiz yedek, 18 Bilanço 14 Gelir Tablosu 62 SMM ve 26 SMM şablon kontrolü vardır. Ayrıca 4 Hesap Planı miktar, 14 Hesap Ekstresi, 2 mizan–ekstre geçişi ve 26 Ayarlar kontrolü bulunur.
 
 - Türkçe/ABD tutar girişi ve tarih dönüşümü.
 - Hesap ailesi toplamları, bakiye, ana/alt hesap hareket kısıtları.
