@@ -175,7 +175,7 @@
       card.style.gap = '10px';
 
       const title = document.createElement('h3');
-      title.textContent = 'Hesap Planı Dışa Aktar';
+      title.textContent = 'Hesap Planı İndir';
       title.style.margin = '0';
 
       const info = document.createElement('div');
@@ -241,7 +241,7 @@
       cancelBtn.textContent = 'İptal';
 
       const confirmBtn = document.createElement('button');
-      confirmBtn.textContent = 'Dışa Aktar';
+      confirmBtn.textContent = 'Hesap Planı İndir';
       confirmBtn.className = 'primary';
 
       const cleanup = (val)=>{
