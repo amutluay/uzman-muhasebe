@@ -364,8 +364,6 @@
     margin-bottom:10px;
   }
   .coa-search{margin-left:auto; flex:0 1 240px; max-width:100%;}
-  .coa-detail-option{display:inline-flex; align-items:center; gap:6px; margin:0; font-size:11px; cursor:pointer;}
-  .coa-detail-option input[type="checkbox"]{width:13px; height:13px; margin:0; padding:0; accent-color:var(--brand);}
   #accountsPanel input[type="text"],
   #accountsPanel select{
     width:100%;
@@ -446,12 +444,6 @@
     color:var(--text);
     font-weight:700;
   }
-  #coaList.coa-with-quantity > .coa-header,
-  #coaList.coa-with-quantity > .row{
-    grid-template-columns:var(--coa-code-width,58px) minmax(140px,1fr) var(--coa-balance-width,70px) 42px var(--coa-quantity-width,64px) var(--coa-quantity-balance-width,110px) 92px;
-    min-width:calc(var(--coa-code-width,58px) + var(--coa-balance-width,70px) + var(--coa-quantity-width,64px) + var(--coa-quantity-balance-width,110px) + 274px);
-  }
-  #coaList [hidden]{display:none;}
   #coaList > .row{background:#fff; font-weight:400; cursor:pointer;}
   #coaList > .row:last-child{border-bottom:0;}
   #coaList > .coa-header > div,
@@ -466,12 +458,8 @@
   #coaList > .coa-header > div:last-child,
   #coaList > .row > div:last-child{border-right:0;}
   #coaList .coa-col-code,
-  #coaList .coa-col-balance,
-  #coaList .coa-col-quantity,
-  #coaList .coa-col-quantity-balance{font-variant-numeric:tabular-nums lining-nums;}
-  #coaList .coa-col-balance,
-  #coaList .coa-col-quantity,
-  #coaList .coa-col-quantity-balance{text-align:right;}
+  #coaList .coa-col-balance{font-variant-numeric:tabular-nums lining-nums;}
+  #coaList .coa-col-balance{text-align:right;}
   #coaList .coa-col-side{text-align:center;}
   #coaList > .row.coa-selected,
   #coaList > .row:hover{background:#c5f3d3 !important; color:#0f5132 !important;}
@@ -850,6 +838,7 @@
   .account-statement-note{font-size:11px; line-height:1.5; margin:8px 0 12px;}
   .account-statement-scroll{max-width:100%; overflow-x:auto; border:1px solid var(--line); border-radius:8px;}
   .account-statement-table{width:100%; min-width:680px; margin:0; border-collapse:collapse; table-layout:auto; border-radius:0;}
+  .account-statement-table.statement-with-quantity{min-width:860px;}
   .account-statement-table th,.account-statement-table td{padding:7px 9px; border:1px solid #dce4ee; font-size:12px; background:#fff; font-weight:400;}
   .account-statement-table thead th{font-weight:700; background:#e9eff6; text-align:left;}
   .account-statement-table thead tr:last-child th{white-space:nowrap;}
@@ -1045,6 +1034,7 @@
     #accountStatementPrintRoot h1{font-size:16pt; margin:0 0 4mm;}
     #accountStatementPrintRoot .account-statement-table{min-width:0; width:100%;}
     #accountStatementPrintRoot .account-statement-table th,#accountStatementPrintRoot .account-statement-table td{font-size:9pt; padding:1.5mm;}
+    #accountStatementPrintRoot .statement-with-quantity th,#accountStatementPrintRoot .statement-with-quantity td{font-size:8pt; padding:1mm;}
     #accountStatementPrintRoot .account-statement-table thead{display:table-header-group;}
     #accountStatementPrintRoot .account-statement-table tfoot{display:table-row-group;}
     #accountStatementPrintRoot .account-statement-table tr{break-inside:avoid;}

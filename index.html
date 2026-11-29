@@ -148,10 +148,6 @@
       </button>
 
     </div>
-      <label class="coa-detail-option" for="coaShowDetails">
-        <input type="checkbox" id="coaShowDetails" aria-controls="coaList" />
-        Miktar (Ayrıntı) Göster
-      </label>
       <div class="coa-search">
         <input type="text" id="coaSearch" placeholder="Ara: kod veya ad" aria-label="Hesap planında ara">
       </div>
@@ -382,7 +378,7 @@
     </section>
 
     <section id="accountStatementPanel" class="workspace-panel" role="tabpanel" aria-labelledby="tab-account-statement" tabindex="0" hidden>
-      <div class="journal-heading"><div><h2>Hesap Ekstresi</h2><p class="muted">Hesabın tarih sıralı hareketleri. İlgili fişi açmak için satıra çift tıklayın veya Enter tuşuna basın.</p></div><div class="journal-actions"><button id="accountStatementPrint" type="button" disabled>Yazdır</button></div></div>
+      <div class="journal-heading"><div><h2>Hesap Ekstresi</h2><p class="muted">Hesabın tarih sıralı hareketleri. İlgili fişi açmak için satıra çift tıklayın veya Enter tuşuna basın.</p></div><div class="journal-actions"><label for="statementShowDetails"><input id="statementShowDetails" type="checkbox" aria-controls="accountStatementContent" /> Miktar (Ayrıntı) Göster</label><button id="accountStatementPrint" type="button" disabled>Yazdır</button></div></div>
       <div class="account-statement-filters">
         <label for="statementAccount">Hesap seçin<select id="statementAccount" aria-label="Ekstresi gösterilecek hesap"></select></label>
         <label for="statementFrom">Başlangıç<input id="statementFrom" type="date" /></label>

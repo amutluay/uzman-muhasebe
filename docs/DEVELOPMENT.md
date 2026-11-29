@@ -1,10 +1,10 @@
 # Geliştirme notları
 
-## Hesap Planı miktar ayrıntıları
+## Hesap Ekstresi miktar ayrıntıları
 
-Miktar (Ayrıntı) Göster kutucuğu başlangıçta gizli Miktar ve Miktar Bakiye başlık/hücrelerini birlikte açar. Miktar hareket miktarlarının toplamını, Miktar Bakiye hesabın normal tarafına göre net miktarı gösterir; yön kuralları Mizan ile uyumludur. Mevcut hiyerarşik para toplamları `getCoaBalances` içine taşındı ve miktarlar aynı ağaçta alt hesaplardan birer kez toplanır. Para bakiyesi, ters bakiye, arama ve seçim işlevleri korunur. Kutucuk durumu DOM içinde kalır; veri anahtarı/yedek biçimi değişmez. Yeni sütunlar içeriğe göre ölçülür; dar görünümde yatay kaydırma listenin içinde kalır.
+Miktar (Ayrıntı) Göster kutucuğu Hesap Ekstresi’ndedir; Hesap Planı’na eklenen kutucuk/sütunlar ve bunlara özel hesaplama kodu kaldırılmış, önceki görünüm geri getirilmiştir. Ekstre başlangıçta yedi sütun gösterir; kutucuk işaretlenince Miktar ve Miktar Bakiye ile dokuz sütuna geçer. Miktar satırdaki kayıtlı değerdir; Miktar Bakiye tarih/fiş sırasında hesabın normal borç/alacak yönüne göre ilerler. Ana hesap ekstresi alt hesap hareketlerini de kapsar. Tarih aralığı varsa para ve miktar bakiyeleri aynı aralıkta sıfırdan hesaplanır. Toplam satırında miktar toplamı ve son miktar bakiyesi yer alır.
 
-Dört yeni kontrol para toplamlarının eşdeğerliğini, borç/alacak yönünü, iadeleri, negatif net miktarı ve çok seviyeli alt hesapları doğrular. `npm run verify`: 316 test. Örnek verilerle bölünmüş ve tek HTML sürümlerinde başlangıçta gizlenme, açma/kapatma, arama/sekme geçişlerinde seçimin korunması, 32,00 toplam–8,00 net miktar ve 594 pikselde sayfa dışına taşmama kontrol edildi. Tarayıcı hatası yok.
+Seçim hesap/tarih/sekme geçişlerinde DOM içinde korunur, yedek ve veri anahtarları değişmez. Yazdırma seçilen görünümü kullanır; boş aralık ve hesap başlığı colspan değerleri 7/9 sütunla uyumludur. Geniş tablo kendi kaydırma kutusundadır. Yanlış konumdaki özelliğe ait dört test kaldırıldı; ekstreye ait altı yeni kontrol miktar yönleri, iadeler/negatif bakiye, çok seviyeli hesaplar, tarih aralığı, görünüm seçimi, baskı ve boş tabloyu doğrular. `npm run verify`: 318 test. Bölünmüş ve tek HTML sürümünde kutucuğun doğru sekmede bulunması, açma/kapatma, tarih ve sekme geçişi, 10→20→8 miktar bakiyesi ve 594 pikselde sayfa dışına taşmama doğrulandı; tarayıcı hatası yok.
 
 ## Program içi hesap ekstresi
 
@@ -313,7 +313,7 @@ Fiş TSV yedeği bütün uygulama durumunun tam yedeği değildir. Tüm hesap pl
 
 ## Doğrulama kaydı
 
-`npm run verify` içinde 316 test bulunur. İlk 30 kontrol orijinal, bölünmüş ve yeniden üretilmiş tek HTML sürümlerini karşılaştırır. Ayrıca 44 KDV, 20 yevmiye/fişe geçiş, 14 Büyük Defter, 18 Toplu Yazdır, 16 fiş silme, 8 girişsiz yedek, 18 Bilanço 14 Gelir Tablosu 62 SMM ve 26 SMM şablon kontrolü vardır. Ayrıca 4 Hesap Planı miktar, 14 Hesap Ekstresi, 2 mizan–ekstre geçişi ve 26 Ayarlar kontrolü bulunur.
+`npm run verify` içinde 318 test bulunur. İlk 30 kontrol orijinal, bölünmüş ve yeniden üretilmiş tek HTML sürümlerini karşılaştırır. Ayrıca 44 KDV, 20 yevmiye/fişe geçiş, 14 Büyük Defter, 18 Toplu Yazdır, 16 fiş silme, 8 girişsiz yedek, 18 Bilanço 14 Gelir Tablosu 62 SMM ve 26 SMM şablon kontrolü vardır. Ayrıca 20 Hesap Ekstresi, 2 mizan–ekstre geçişi ve 26 Ayarlar kontrolü bulunur.
 
 - Türkçe/ABD tutar girişi ve tarih dönüşümü.
 - Hesap ailesi toplamları, bakiye, ana/alt hesap hareket kısıtları.

@@ -128,64 +128,6 @@ function showCoaPanel(){
   activateWorkspaceTab('btnAccounts');
 }
 
-function getCoaBalances(){
-  // Hesap bakiyelerini hesapla (hiyerarşik toplama ile)
-  const accounts = getAllAccountsFlat();
-  const directBalances = {}; // Doğrudan hareket olan hesaplar
-  const hierarchicalBalances = {}; // Hiyerarşik toplamlar dahil
-
-  // Önce doğrudan hareketleri topla
-  DB.vouchers.forEach(v => {
-    (v.lines || []).forEach(ln => {
-      const code = ln.account;
-      if (!directBalances[code]) directBalances[code] = { debit: 0, credit: 0, quantity: 0, quantityBalance: 0 };
-      directBalances[code].debit += toNum(ln.debit);
-      directBalances[code].credit += toNum(ln.credit);
-      const quantity = toNum(ln.quantity);
-      directBalances[code].quantity += quantity;
-      const side = getAccMeta(code).side;
-      if (toNum(ln.debit) > 0) directBalances[code].quantityBalance += side === 'B' ? quantity : side === 'A' ? -quantity : 0;
-      else if (toNum(ln.credit) > 0) directBalances[code].quantityBalance += side === 'A' ? quantity : side === 'B' ? -quantity : 0;
-    });
-  });
-
-  // Hiyerarşik bakiyeleri hesapla
-  function calculateHierarchicalBalance(accountCode) {
-    if (hierarchicalBalances[accountCode] !== undefined) {
-      return hierarchicalBalances[accountCode];
-    }
-
-    // Doğrudan bakiye
-    const direct = directBalances[accountCode] || { debit: 0, credit: 0, quantity: 0, quantityBalance: 0 };
-    let totalDebit = direct.debit;
-    let totalCredit = direct.credit;
-    let totalQuantity = direct.quantity;
-    let totalQuantityBalance = direct.quantityBalance;
-
-    // Alt hesapların bakiyelerini ekle
-    accounts.forEach(acc => {
-      if (acc.code !== accountCode && acc.code.startsWith(accountCode + '.')) {
-        // Bu hesap, accountCode'un doğrudan alt hesabı mı kontrol et
-        const parts = acc.code.split('.');
-        const parentParts = accountCode.split('.');
-        if (parts.length === parentParts.length + 1) {
-          const childBalance = calculateHierarchicalBalance(acc.code);
-          totalDebit += childBalance.debit;
-          totalCredit += childBalance.credit;
-          totalQuantity += childBalance.quantity;
-          totalQuantityBalance += childBalance.quantityBalance;
-        }
-      }
-    });
-
-    hierarchicalBalances[accountCode] = { debit: totalDebit, credit: totalCredit, quantity: totalQuantity, quantityBalance: totalQuantityBalance };
-    return hierarchicalBalances[accountCode];
-  }
-
-  accounts.forEach(acc => calculateHierarchicalBalance(acc.code));
-  return hierarchicalBalances;
-}
-
 function renderCoaList(){
   const q = slugTR(document.getElementById('coaSearch').value || '');
   const box = document.getElementById('coaList');
@@ -199,20 +141,59 @@ function renderCoaList(){
     <div class="coa-col-name">Hesap Adı</div>
     <div class="coa-col-balance">Bakiye</div>
     <div class="coa-col-side">B/A</div>
-    <div class="coa-col-quantity" data-coa-detail hidden title="Kayıtlı hareketlerdeki miktarların toplamı">Miktar</div>
-    <div class="coa-col-quantity-balance" data-coa-detail hidden title="Hesabın normal yönüne göre net miktar">Miktar Bakiye</div>
     <div class="coa-col-reverse">Ters Bakiye</div>
   `;
   box.appendChild(headerRow);
 
-  const balances = getCoaBalances();
+  // Hesap bakiyelerini hesapla (hiyerarşik toplama ile)
+  const directBalances = {}; // Doğrudan hareket olan hesaplar
+  const hierarchicalBalances = {}; // Hiyerarşik toplamlar dahil
+
+  // Önce doğrudan hareketleri topla
+  DB.vouchers.forEach(v => {
+    (v.lines || []).forEach(ln => {
+      const code = ln.account;
+      if (!directBalances[code]) directBalances[code] = { debit: 0, credit: 0 };
+      directBalances[code].debit += toNum(ln.debit);
+      directBalances[code].credit += toNum(ln.credit);
+    });
+  });
+
+  // Hiyerarşik bakiyeleri hesapla
+  function calculateHierarchicalBalance(accountCode) {
+    if (hierarchicalBalances[accountCode] !== undefined) {
+      return hierarchicalBalances[accountCode];
+    }
+
+    // Doğrudan bakiye
+    const direct = directBalances[accountCode] || { debit: 0, credit: 0 };
+    let totalDebit = direct.debit;
+    let totalCredit = direct.credit;
+
+    // Alt hesapların bakiyelerini ekle
+    getAllAccountsFlat().forEach(acc => {
+      if (acc.code !== accountCode && acc.code.startsWith(accountCode + '.')) {
+        // Bu hesap, accountCode'un doğrudan alt hesabı mı kontrol et
+        const parts = acc.code.split('.');
+        const parentParts = accountCode.split('.');
+        if (parts.length === parentParts.length + 1) {
+          const childBalance = calculateHierarchicalBalance(acc.code);
+          totalDebit += childBalance.debit;
+          totalCredit += childBalance.credit;
+        }
+      }
+    });
+
+    hierarchicalBalances[accountCode] = { debit: totalDebit, credit: totalCredit };
+    return hierarchicalBalances[accountCode];
+  }
 
   getAllAccountsFlat().forEach(acc => {
     const depth = acc.code.split('.').length - 1;
     const isMainAccount = depth === 0;
     
     // Hiyerarşik bakiye hesapla
-    const balance = balances[acc.code];
+    const balance = calculateHierarchicalBalance(acc.code);
     const diff = balance.debit - balance.credit;
     const actualSide = diff >= 0 ? 'B' : 'A';
     const balanceAmount = Math.abs(diff);
@@ -247,8 +228,6 @@ function renderCoaList(){
       <div class="coa-col-name" title="${escapeHTML(acc.name)}">${escapeHTML(acc.name)}</div>
       <div class="coa-col-balance">${balanceAmount > 0 ? fmt(balanceAmount) : '0,00'}</div>
       <div class="coa-col-side">${balanceAmount > 0 ? actualSide : '-'}</div>
-      <div class="coa-col-quantity" data-coa-detail hidden>${fmtNoZero(balance.quantity)}</div>
-      <div class="coa-col-quantity-balance" data-coa-detail hidden>${fmtNoZero(balance.quantityBalance)}</div>
       <div class="coa-col-reverse">${isReversed ? 'ters bakiye' : ''}</div>
     `;
     row.dataset.code = acc.code;
@@ -265,15 +244,6 @@ function renderCoaList(){
     if (!q || hay.includes(q)) box.appendChild(row);
   });
   highlightCoaListSelection(CURRENT_COA_SELECTED_CODE, { ensureVisible:false });
-  updateCoaDetails();
-}
-
-function updateCoaDetails(){
-  const list = document.getElementById('coaList');
-  if (!list) return;
-  const show = !!document.getElementById('coaShowDetails')?.checked;
-  list.classList.toggle('coa-with-quantity', show);
-  list.querySelectorAll('[data-coa-detail]').forEach(cell => { cell.hidden = !show; });
   updateCoaColumnWidths();
 }
 
@@ -288,10 +258,6 @@ function updateCoaColumnWidths(){
     .reduce((width, cell) => Math.max(width, context.measureText(cell.textContent.trim().replace(/\d/g, '0')).width + 19), minimum);
   list.style.setProperty('--coa-code-width', `${Math.ceil(widthFor('.row .coa-col-code', 58))}px`);
   list.style.setProperty('--coa-balance-width', `${Math.ceil(widthFor('.row .coa-col-balance', 70))}px`);
-  if (list.classList.contains('coa-with-quantity')){
-    list.style.setProperty('--coa-quantity-width', `${Math.ceil(widthFor('.row .coa-col-quantity', 64))}px`);
-    list.style.setProperty('--coa-quantity-balance-width', `${Math.ceil(widthFor('.row .coa-col-quantity-balance', 110))}px`);
-  }
 }
 
 function setCoaMsg(text, type='info'){
@@ -588,7 +554,6 @@ function initSubaccountsUI(){
 
   const s = document.getElementById('coaSearch');
   if (s) s.addEventListener('input', renderCoaList);
-  document.getElementById('coaShowDetails')?.addEventListener('change', updateCoaDetails);
 
   const addBtn = document.getElementById('coaAdd');
   if (addBtn) addBtn.addEventListener('click', onCoaAdd);

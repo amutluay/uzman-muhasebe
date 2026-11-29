@@ -4,6 +4,59 @@ import {runtime} from './support.mjs';
 import {statementNodes} from './statement-support.mjs';
 
 for(const variant of ['split','single']){
+  test(`${variant}: ekstre miktarı ve işleyen miktar bakiyesi tarih sırasında yönlere göre hesaplanır`,()=>{
+    const app=runtime(variant);
+    app.evaluate(`SUBACCOUNTS.push({code:'153.01.01',name:'İç stok'});
+      DB.vouchers=[
+        {date:'2026-01-03',no:'3',lines:[{account:'153.01',credit:40,quantity:4},{account:'600.01',debit:20,quantity:2}]},
+        {date:'2026-01-01',no:'1',lines:[{account:'153.01',debit:100,quantity:10},{account:'600.01',credit:100,quantity:8}]},
+        {date:'2026-01-02',no:'2',lines:[{account:'153.01.01',debit:50,quantity:5}]},
+        {date:'2026-01-04',no:'4',lines:[{account:'153.01',credit:150,quantity:15}]},
+        {date:'2026-01-05',no:'5',lines:[{account:'153.01',debit:5},{account:'1530',debit:999,quantity:999}]}
+      ]`);
+    const before=app.json('DB.vouchers'),report=app.json("getAccountStatement('153')");
+    assert.deepEqual(report.entries.map(row=>[row.no,row.quantity,row.quantityBalance]),[
+      ['1',10,10],['2',5,15],['3',4,11],['4',15,-4],['5',0,-4]
+    ]);
+    assert.equal(report.quantityTotal,34);assert.equal(report.quantityBalance,-4);
+    assert.equal(app.evaluate("getAccountStatement('600').quantityTotal"),10);
+    assert.equal(app.evaluate("getAccountStatement('600').quantityBalance"),6);
+    assert.deepEqual(app.json("(()=>{const r=getAccountStatement('153',{from:'2026-01-02',to:'2026-01-03'});return [r.quantityTotal,r.quantityBalance]})()"),[9,1]);
+    assert.equal(app.evaluate("getAccountStatement('153.01.01').quantityBalance"),5);
+    assert.deepEqual(app.json('DB.vouchers'),before);assert.equal(app.storage.size,0);
+  });
+
+  test(`${variant}: ekstre miktar sütunları varsayılan gizli, baskı ve boş aralık sütunları uyumlu`,()=>{
+    const app=runtime(variant);
+    const hidden=app.evaluate("accountStatementHTML(getAccountStatement('153'))");
+    assert.doesNotMatch(hidden,/Miktar|statement-with-quantity/);assert.match(hidden,/colspan="7"/);
+    const shown=app.evaluate("accountStatementHTML(getAccountStatement('153'),{quantities:true})");
+    assert.match(shown,/Miktar<\/th><th[^>]*>Miktar Bakiye<\/th>/);assert.match(shown,/colspan="9"/);
+    assert.match(shown,/>10,00<\/td><td[^>]*>20,00<\/td>/);
+    const print=app.evaluate("buildAccountStatementPrintHTML(getAccountStatement('153'),{quantities:true})");
+    assert.match(print,/Miktar Bakiye/);assert.doesNotMatch(print,/data-statement-voucher|tabindex/);
+    assert.doesNotMatch(app.evaluate("buildAccountStatementPrintHTML(getAccountStatement('153'))"),/Miktar/);
+    const empty=app.evaluate("accountStatementHTML(getAccountStatement('153',{from:'2026-02-01'}),{quantities:true})");
+    assert.match(empty,/colspan="9" class="muted"/);
+    assert.match(empty,/>0,00<\/td><td[^>]*>0,00<\/td><\/tr><\/tfoot>/);
+  });
+
+  test(`${variant}: miktar kutucuğu hesap ve tarih değişiminde ve rapordan geçişte korunur`,()=>{
+    const app=runtime(variant);statementNodes(app);const before=app.json('DB.vouchers');
+    app.evaluate("activateWorkspaceTab=()=>renderAccountStatementPanel();openAccountStatement('153');initAccountStatementPanel()");
+    assert.doesNotMatch(app.nodes.get('accountStatementContent').innerHTML,/Miktar Bakiye/);
+    const checkbox=app.nodes.get('statementShowDetails');checkbox.checked=true;
+    checkbox.listeners.get('change')();
+    assert.match(app.nodes.get('accountStatementContent').innerHTML,/Miktar Bakiye/);
+    app.nodes.get('statementAccount').listeners.get('change')({target:{value:'600'}});
+    app.nodes.get('statementFrom').listeners.get('change')({target:{value:'2026-01-04'}});
+    app.evaluate("openBalanceSheetAccount('153')");
+    assert.equal(checkbox.checked,true);assert.match(app.nodes.get('accountStatementContent').innerHTML,/Miktar Bakiye/);
+    checkbox.checked=false;checkbox.listeners.get('change')();
+    assert.doesNotMatch(app.nodes.get('accountStatementContent').innerHTML,/Miktar Bakiye/);
+    assert.deepEqual(app.json('DB.vouchers'),before);assert.equal(app.storage.size,0);
+  });
+
   test(`${variant}: ekstre sırası, kuruş toplamı, işleyen bakiye ve açıklama`,()=>{
     const app=runtime(variant);
     app.evaluate(`DB.vouchers=[
@@ -96,6 +149,7 @@ for(const variant of ['split','single']){
 
   test(`${variant}: ekstre yazdırma kilidi, kapanışı, engellenme ve hata temizliği`,async()=>{
     const app=runtime(variant);statementNodes(app);
+    app.nodes.get('statementShowDetails').checked=true;
     app.evaluate(`ACCOUNT_STATEMENT_STATE.code='100';
       const children=new Set(),classes=new Set(),listeners=new Map(),timers=new Map();let timerId=0,prints=0,printError=false;
       setTimeout=fn=>{timers.set(++timerId,fn);return timerId};clearTimeout=id=>timers.delete(id);
@@ -107,6 +161,7 @@ for(const variant of ['split','single']){
     await app.evaluate('printAccountStatement()');
     assert.equal(app.evaluate('prints'),1);assert.equal(app.evaluate('JOURNAL_PRINTING'),true);
     assert.match(app.evaluate("[...children].find(el=>el.id==='accountStatementPrintRoot').innerHTML"),/750,00/);
+    assert.match(app.evaluate("[...children].find(el=>el.id==='accountStatementPrintRoot').innerHTML"),/Miktar Bakiye/);
     await app.evaluate('printAccountStatement()');assert.equal(app.evaluate('prints'),1);
     app.evaluate("listeners.get('beforeprint')();[...timers.values()].forEach(fn=>fn())");
     assert.equal(app.evaluate('children.size'),2);

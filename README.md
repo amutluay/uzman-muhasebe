@@ -10,13 +10,11 @@ Program kullanıcı girişi istemeden doğrudan yeni fiş ekranıyla açılır. 
 
 Fiş Girişi ekranında ayrı bir fiş yazdırma menüsü bulunmaz.
 
-Hesap Planı’ndaki Miktar (Ayrıntı) Göster kutucuğu başlangıçta gizli Miktar ve Miktar Bakiye sütunlarını açar. Miktar, kayıtlı hareketlerdeki miktarların toplamıdır; Miktar Bakiye, hesabın normal borç/alacak yönüne göre net miktardır. Ana hesaplarda alt hesaplar da kapsanır. Seçim, arama ve sekme geçişlerinde korunur.
-
 Yevmiye Defteri kayıtlı fişleri tarih ve fiş numarasına göre listeler. Kayda çift tıklayarak veya Enter ile fişi salt okunur açabilirsiniz. Yazdır1 ve Yazdır2, A4 üzerinde tek ve çift sütun düzenlerini hazırlar.
 
 Büyük Defter hareket gören her hesap için borç/alacak hareketlerini, toplamları ve bakiyeyi T hesabı kartında gösterir. Alt hesaplar ayrı kartlardadır. M ile başlayan fiş numarasına tıklayarak kaydı açabilir, Yazdır ile A4 çift sütun çıktısı alabilirsiniz.
 
-Hesap Ekstresi sekmesinde hareket gören hesap seçilir; tarih sıralı hareketler, borç/alacak, işleyen bakiye, taraf ve toplamlar gösterilir. Ana hesaplarda alt hesap hareketleri de kapsanır. Tarihler boşken tüm kayıtlar kullanılır. Mizan, Bilanço ve Gelir Tablosu hesaplarına çift tıklamak veya Enter ile açmak bu sekmeye geçer; yeni pencere açılmaz. Mizan tarih aralığı ekstreye taşınır; Bilanço ve Gelir Tablosu tüm kayıtları açar. Ekstre satırına çift tıklamak veya Enter ile açmak ilgili fişin ön izlemesine gider; kaydedilmemiş taslak varsa önce onay istenir. Yazdır, seçili hesabın ve tarih aralığının A4 çıktısını hazırlar.
+Hesap Ekstresi sekmesinde hareket gören hesap seçilir; tarih sıralı hareketler, borç/alacak, işleyen bakiye, taraf ve toplamlar gösterilir. Ana hesaplarda alt hesap hareketleri de kapsanır. Tarihler boşken tüm kayıtlar kullanılır. Mizan, Bilanço ve Gelir Tablosu hesaplarına çift tıklamak veya Enter ile açmak bu sekmeye geçer; yeni pencere açılmaz. Mizan tarih aralığı ekstreye taşınır; Bilanço ve Gelir Tablosu tüm kayıtları açar. Ekstre satırına çift tıklamak veya Enter ile açmak ilgili fişin ön izlemesine gider; kaydedilmemiş taslak varsa önce onay istenir. Yazdır, seçili hesabın ve tarih aralığının A4 çıktısını hazırlar. Miktar (Ayrıntı) Göster kutucuğu, her satırın Miktar ve işleyen Miktar Bakiye sütunlarını açar; başlangıçta gizlidir. Miktar Bakiye hesabın normal borç/alacak yönüne göre hesaplanır. Alt hesaplar ana hesap ekstresinde birlikte izlenir; toplam satırı hareket miktarlarının toplamını ve son miktar bakiyesini gösterir. Yazdırma da kutucuğun seçimini kullanır.
 
 Gelir Tablosu sekmesi, tüm kayıtlı 6xx hareketlerini ana hesaplarda toplayarak başlangıçta Hesap ve TL Tutar sütunlarını gösterir. Borç/Alacak Detay Göster kutucuğu Borç ve Alacak sütunlarını açar; yazdırma seçilen görünümü kullanır. Referanstaki beş kademeli kâr/zarar düzeni kullanılır. Hesap satırında çift tıklama/Enter ekstreyi açar; Yazdır A4 çıktı hazırlar. 7xx hesapları otomatik aktarılmaz.
 
@@ -63,7 +61,7 @@ Başka bir port gerekiyorsa `PORT=4174 npm run dev` çalıştırın.
 npm run verify
 ```
 
-Bu komut JavaScript sözdizimini ve yükleme sırasını kontrol eder, 316 davranış/rapor testini çalıştırır ve `dist/index.html` oluşturur.
+Bu komut JavaScript sözdizimini ve yükleme sırasını kontrol eder, 318 davranış/rapor testini çalıştırır ve `dist/index.html` oluşturur.
 
 Tek başına test: `npm test`. Tek dosya üretimi: `npm run build`.
 Üretilen dosya stil ve uygulama kodlarını içinde taşır; yanında `assets` klasörü gerektirmez.
