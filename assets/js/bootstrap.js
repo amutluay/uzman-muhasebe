@@ -108,9 +108,6 @@
     document.getElementById('mizanType').addEventListener('change', renderMizan);
     document.getElementById('mzShowDetails').addEventListener('change', updateMizanLayout);
 
-    // Fiş yazdırma
-    bindVoucherPrintSelect();
-
     // Veri yönetimi
     document.getElementById('btnExportTSV').addEventListener('click', exportTSV);
     document.getElementById('fileImportTSV').addEventListener('change', e=>{

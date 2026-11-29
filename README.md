@@ -8,6 +8,8 @@ Program kullanıcı girişi istemeden doğrudan yeni fiş ekranıyla açılır. 
 
 Üstteki Fiş Girişi, Hesap Planı, Yevmiye Defteri, Büyük Defter, Mizan, SMM, Gelir Tablosu, Bilanço, Hatalar ve Uyarılar, Toplu Yazdır ve Ayarlar sekmeleri ilgili çalışma alanını açar. Sekme değiştirirken fiş taslağı ve filtreler korunur. Sekmeler arasında sağ/sol ok, Home ve End tuşlarıyla da gezilebilir.
 
+Fiş Girişi ekranında ayrı bir fiş yazdırma menüsü bulunmaz.
+
 Yevmiye Defteri kayıtlı fişleri tarih ve fiş numarasına göre listeler. Kayda çift tıklayarak veya Enter ile fişi salt okunur açabilirsiniz. Yazdır1 ve Yazdır2, A4 üzerinde tek ve çift sütun düzenlerini hazırlar.
 
 Büyük Defter hareket gören her hesap için borç/alacak hareketlerini, toplamları ve bakiyeyi T hesabı kartında gösterir. Alt hesaplar ayrı kartlardadır. M ile başlayan fiş numarasına tıklayarak kaydı açabilir, Yazdır ile A4 çift sütun çıktısı alabilirsiniz.
@@ -57,7 +59,7 @@ Başka bir port gerekiyorsa `PORT=4174 npm run dev` çalıştırın.
 npm run verify
 ```
 
-Bu komut JavaScript sözdizimini ve yükleme sırasını kontrol eder, 303 davranış/rapor testini çalıştırır ve `dist/index.html` oluşturur.
+Bu komut JavaScript sözdizimini ve yükleme sırasını kontrol eder, 299 davranış/rapor testini çalıştırır ve `dist/index.html` oluşturur.
 
 Tek başına test: `npm test`. Tek dosya üretimi: `npm run build`.
 Üretilen dosya stil ve uygulama kodlarını içinde taşır; yanında `assets` klasörü gerektirmez.

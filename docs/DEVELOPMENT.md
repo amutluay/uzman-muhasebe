@@ -1,5 +1,9 @@
 # Geliştirme notları
 
+## Fiş Girişi yazdırma menüsünün kaldırılması
+
+29 Kasım 2026: Fiş Yazdır menüsü, Detaylı Fiş/Ana Hesap Fiş seçenekleri, bunların HTML üreticileri, menü olay bağlayıcısı ve yalnız bu akışın kullandığı fiş seçim yardımcısı kaldırıldı. Başlatma çağrısı temizlendi; diğer sekmelerin ortak ekstre ve yazdırma yardımcıları korundu. Kaldırılan iki çıktının karşılaştırması ve iki menü işlevi testi çıkarıldı; muhasebe kayıtları ve veri biçimleri değişmedi. `npm run verify` ile 299 test, 21 script sırası ve tek HTML üretimi geçti. Örnek verili Chrome ekranında menünün bulunmadığı, diğer yedi yazdırma kontrolünün korunduğu ve konsol hatası olmadığı doğrulandı.
+
 ## GitHub ve GitHub Pages yayını
 
 29 Kasım 2026: `amutluay/uzman-muhasebe` deposuna Git ile gönderim ve GitHub Pages yayını hazırlandı. Kaynak ve geçmiş Git deposunda korunur; orijinal `Hamuray/GMUH-Program-Alt-Hesapli` uzak bağlantısı `upstream` olarak saklanır. Pages iş akışı `main` gönderiminde Node.js 22 ile `npm run verify` çalıştırır; üretilen `dist/` içeriğini GitHub Pages’e gönderir. Kaynak dosya, yerel test kaydı veya kişisel yedek web yayın paketine eklenmez. Güncel resmî action sürümleri GitHub API üzerinden doğrulandı.
@@ -241,7 +245,7 @@ Bu tercih, mevcut global fonksiyonları, inline olayları ve başlatma sırasın
 | `assets/js/accounting.js` | Yansıtma hesabı, tutar/tarih dönüşümleri ve fiş saklama yardımcıları |
 | `assets/js/vouchers.js` | Para maskesi, fiş satırları, doğrulama, dengeleme durumu, kaydetme/yükleme ve rapordan fişe dönüş |
 | `assets/js/mizan.js` | Mizan, filtreler, uyarılar ve sütun genişlikleri |
-| `assets/js/reports.js` | Diğer sekmelerin ortak ekstre, finansal hesaplama, HTML ve fiş yazdırma yardımcıları |
+| `assets/js/reports.js` | Diğer sekmelerin ortak ekstre, finansal hesaplama ve yazdırma yardımcıları |
 | `assets/js/journal.js` | Yevmiye kayıt kartları, fişe geçiş ve A4 baskı sayfalaması |
 | `assets/js/general-ledger.js` | Büyük Defter T hesapları, hareket bağlantıları ve baskı düzeni |
 | `assets/js/smm-engine.js` | Salt okunur stok hareketleri, açılış katmanları, altı maliyet kombinasyonu ve kontroller |
@@ -290,7 +294,7 @@ Fiş TSV yedeği bütün uygulama durumunun tam yedeği değildir. Tüm hesap pl
 
 ## Doğrulama kaydı
 
-`npm run verify` içinde 303 test bulunur. İlk 33 kontrol orijinal, bölünmüş ve yeniden üretilmiş tek HTML sürümlerini karşılaştırır. Ayrıca 44 KDV, 20 yevmiye/fişe geçiş, 14 Büyük Defter, 18 Toplu Yazdır, 16 fiş silme, 8 girişsiz yedek, 18 Bilanço 14 Gelir Tablosu 62 SMM ve 26 SMM şablon kontrolü vardır. Ayrıca 4 ortak ekstre/fiş yazdırma ve 26 Ayarlar kontrolü bulunur.
+`npm run verify` içinde 299 test bulunur. İlk 31 kontrol orijinal, bölünmüş ve yeniden üretilmiş tek HTML sürümlerini karşılaştırır. Ayrıca 44 KDV, 20 yevmiye/fişe geçiş, 14 Büyük Defter, 18 Toplu Yazdır, 16 fiş silme, 8 girişsiz yedek, 18 Bilanço 14 Gelir Tablosu 62 SMM ve 26 SMM şablon kontrolü vardır. Ayrıca 2 ortak ekstre ve 26 Ayarlar kontrolü bulunur.
 
 - Türkçe/ABD tutar girişi ve tarih dönüşümü.
 - Hesap ailesi toplamları, bakiye, ana/alt hesap hareket kısıtları.
@@ -299,7 +303,7 @@ Fiş TSV yedeği bütün uygulama durumunun tam yedeği değildir. Tüm hesap pl
 - Dengesiz/çift taraflı fiş reddi, tarih değiştirerek güncelleme ve kayıt kimliği.
 - Var olan fiş/alt hesapların yüklenmesi, eski oluşturulma zamanlarının tamamlanması.
 - Alt hesaplı TSV fiş dışa/içe aktarımında veri eşdeğerliği.
-- Dört ortak çıktı üreticisinin orijinalle aynı HTML çıktısı, bilanço kaynak tutarlarının eşdeğerliği ve açık tarih aralığı.
+- İki ortak çıktı üreticisinin orijinalle aynı HTML çıktısı, bilanço kaynak tutarlarının eşdeğerliği ve açık tarih aralığı.
 
 Bu testler Node.js içinde bellek içi saklama ve sınırlı DOM sınırları kullanır; ekran başlatma olaylarını çalıştırmaz.
 Tarayıcı kontrolleri ayrıca yapılır. Örnek fişler, test kullanıcısı ve tutarlar yerel test verisidir.

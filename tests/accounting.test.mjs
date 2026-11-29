@@ -91,7 +91,6 @@ for (const variant of Object.keys(variants)) {
 
 for (const expression of [
   "makeLedgerReportHTML('153.01')", 'makeIncomeReportHTML()',
-  'makeVoucherDetailedHTML(DB.vouchers[1])', 'makeVoucherMainHTML(DB.vouchers[1])',
 ]) {
   test(`Rapor eşdeğerliği: ${expression}`, () => {
     const original = runtime('original').evaluate(expression);
