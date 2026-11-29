@@ -1,0 +1,32 @@
+{
+  "baselineCommit": "4d58d745718436edd1a36b17993fe64e27ec6f96",
+  "baselineSha256": "7001c55df502079948584b1b337e7ce550484e3eb21fe0bab763a354bcde4645",
+  "stylesheet": "assets/css/app.css",
+  "scriptGroups": [
+    [
+      "assets/js/session.js",
+      "assets/js/accounts.js"
+    ],
+    [
+      "assets/js/accounting.js",
+      "assets/js/vouchers.js",
+      "assets/js/mizan.js",
+      "assets/js/reports.js",
+      "assets/js/journal.js",
+      "assets/js/general-ledger.js",
+      "assets/js/smm-engine.js",
+      "assets/js/smm.js",
+      "assets/js/income-statement.js",
+      "assets/js/balance-sheet.js",
+      "assets/js/bulk-print.js",
+      "assets/js/data-transfer.js",
+      "assets/js/settings.js",
+      "assets/js/templates.js",
+      "assets/js/voucher-list.js",
+      "assets/js/accounts-ui.js",
+      "assets/js/navigation.js",
+      "assets/js/bootstrap.js",
+      "assets/js/compatibility.js"
+    ]
+  ]
+}

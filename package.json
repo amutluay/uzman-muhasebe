@@ -1,0 +1,16 @@
+{
+  "name": "uzman-muhasebe",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Mevcut muhasebe programı için davranışı koruyan geliştirme altyapısı",
+  "scripts": {
+    "dev": "node scripts/serve.mjs",
+    "dev:compare": "node scripts/serve.mjs --compare",
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/check.mjs",
+    "verify:baseline": "node scripts/verify-baseline.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "verify": "npm run check && npm test && npm run build"
+  },
+  "engines": { "node": ">=22" }
+}
