@@ -6,7 +6,7 @@ Genel muhasebe kayıtları, mali tablolar ve SMM stok kartı için tarayıcıda 
 
 Program kullanıcı girişi istemeden doğrudan yeni fiş ekranıyla açılır. Tarih, fiş numarası ve iki boş satır hazırdır; yedek hatırlatıcısı açılışta otomatik başlar.
 
-Üstteki Fiş Girişi, Hesap Planı, Yevmiye Defteri, Büyük Defter, Mizan, SMM, Gelir Tablosu, Bilanço, Hatalar ve Uyarılar, Toplu Yazdır ve Ayarlar sekmeleri ilgili çalışma alanını açar. Sekme değiştirirken fiş taslağı ve filtreler korunur. Sekmeler arasında sağ/sol ok, Home ve End tuşlarıyla da gezilebilir.
+Üstteki Fiş Girişi, Hesap Planı, Mizan, Yevmiye Defteri, Büyük Defter, SMM, Gelir Tablosu, Bilanço, Hatalar ve Uyarılar, Toplu Yazdır ve Ayarlar sekmeleri ilgili çalışma alanını açar. Sekme değiştirirken fiş taslağı ve filtreler korunur. Sekmeler arasında sağ/sol ok, Home ve End tuşlarıyla da gezilebilir.
 
 Fiş Girişi ekranında ayrı bir fiş yazdırma menüsü bulunmaz.
 

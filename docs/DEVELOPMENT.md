@@ -1,5 +1,9 @@
 # Geliştirme notları
 
+## Mizan sekmesinin sırası
+
+29 Kasım 2026: Mizan sekmesi Hesap Planı’nın hemen sonrasına taşındı. Kimlikler ve panel bağlantıları korunur; klavye geçişleri DOM sırasını kullandığından yeni görsel sırayı izler. Hesaplama ve veri işlevleri değiştirilmedi.
+
 ## Fiş Girişi yazdırma menüsünün kaldırılması
 
 29 Kasım 2026: Fiş Yazdır menüsü, Detaylı Fiş/Ana Hesap Fiş seçenekleri, bunların HTML üreticileri, menü olay bağlayıcısı ve yalnız bu akışın kullandığı fiş seçim yardımcısı kaldırıldı. Başlatma çağrısı temizlendi; diğer sekmelerin ortak ekstre ve yazdırma yardımcıları korundu. Kaldırılan iki çıktının karşılaştırması ve iki menü işlevi testi çıkarıldı; muhasebe kayıtları ve veri biçimleri değişmedi. `npm run verify` ile 299 test, 21 script sırası ve tek HTML üretimi geçti. Örnek verili Chrome ekranında menünün bulunmadığı, diğer yedi yazdırma kontrolünün korunduğu ve konsol hatası olmadığı doğrulandı.
