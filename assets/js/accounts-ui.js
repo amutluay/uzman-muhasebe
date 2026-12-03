@@ -565,6 +565,7 @@ function initSubaccountsUI(){
   if (deleteBtn) deleteBtn.addEventListener('click', onCoaDelete);
   const pasteToggle = document.getElementById('btnCoaPasteToggle');
   if (pasteToggle) pasteToggle.addEventListener('click', ()=> toggleCoaPastePanel());
+  document.getElementById('btnLoadExampleAccounts')?.addEventListener('click',loadExampleAccountPlan);
   const pasteClose = document.getElementById('coaPasteClose');
   if (pasteClose) pasteClose.addEventListener('click', ()=> toggleCoaPastePanel(false));
   const pasteApply = document.getElementById('coaPasteApply');

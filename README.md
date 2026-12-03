@@ -10,6 +10,8 @@ Program kullanıcı girişi istemeden doğrudan yeni fiş ekranıyla açılır. 
 
 Fiş Girişi ekranında ayrı bir fiş yazdırma menüsü bulunmaz.
 
+Hesap Planı’ndaki **Örnek Hesap Planı Yükle** düğmesi, programda sabit tutulan 286 örnek alt hesabı ekler. Dosya seçmek veya internete bağlanmak gerekmez. Mevcut kodlar/adlar ve fişler korunur; tekrar yükleme hesapları çoğaltmaz. Gerekli bir ana hesap eksikse, o ana hesapta doğrudan kayıt varsa veya fiş girişinde seçiliyse hiçbir hesap eklenmeden açıklama gösterilir. Açılışta otomatik yüklenmez.
+
 Yevmiye Defteri kayıtlı fişleri tarih ve fiş numarasına göre listeler. Kayda çift tıklayarak veya Enter ile fişi salt okunur açabilirsiniz. Yazdır1 ve Yazdır2, A4 üzerinde tek ve çift sütun düzenlerini hazırlar.
 
 Büyük Defter hareket gören her hesap için borç/alacak hareketlerini, toplamları ve bakiyeyi T hesabı kartında gösterir. Alt hesaplar ayrı kartlardadır. M ile başlayan fiş numarasına tıklayarak kaydı açabilir, Yazdır ile A4 çift sütun çıktısı alabilirsiniz.
@@ -61,7 +63,7 @@ Başka bir port gerekiyorsa `PORT=4174 npm run dev` çalıştırın.
 npm run verify
 ```
 
-Bu komut JavaScript sözdizimini ve yükleme sırasını kontrol eder, 318 davranış/rapor testini çalıştırır ve `dist/index.html` oluşturur.
+Bu komut JavaScript sözdizimini ve yükleme sırasını kontrol eder, 330 davranış/rapor testini çalıştırır ve `dist/index.html` oluşturur.
 
 Tek başına test: `npm test`. Tek dosya üretimi: `npm run build`.
 Üretilen dosya stil ve uygulama kodlarını içinde taşır; yanında `assets` klasörü gerektirmez.

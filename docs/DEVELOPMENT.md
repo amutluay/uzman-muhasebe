@@ -1,5 +1,13 @@
 # Geliştirme notları
 
+## Sabit örnek hesap planı
+
+3 Aralık 2026: Kullanıcının sağladığı `Hesap Planı 1.csv` dosyasındaki 286 benzersiz `XXX.XX` alt hesap, Türkçe adları ve sıraları korunarak `example-account-plan.js` içine sabit veri olarak alındı. Ana hesapların tamamı mevcut programda tanımlıdır. Veri SHA256 özeti (JSON.stringify biçiminde) `306af3862f5b13c35e45486f7d5122af1cb503f8a235769d7e6c75081d451367`; testler kaynak veri bütünlüğünü de kontrol eder. Liste ve satırlar dondurulur; yüklenen hesaplar ayrı kopyalardır. Kullanıcı kendi planını düzenlese de örnek şablon değişmez.
+
+Hesap Planı’ndaki Örnek Hesap Planı Yükle yalnız eksik kodları ekler. Mevcut adlar/kodlar, ana plan, fişler ve fiş taslağı (tamamlanmamış hesap araması dahil) korunur. Eksik ana hesap, doğrudan ana hesap hareketi veya taslakta ilgili ana hesap seçimi varsa işlem tümüyle durur; kısmi plan yüklenmez. Aynı kod zaten varsa üzerine yazılmaz. Saklama tek mevcut alt hesap anahtarına, bellek değişikliğinden önce yazılır; hata halinde bellek ve eski saklama korunur. Başarıda seçenek önbelleği ve Hesap Planı seçimleri/listesi yenilenir; fiş alanları yeniden yazılmaz. Tekrar tıklamak veri yazmaz ve hesap çoğaltmaz.
+
+Yeni klasik script `accounts-ui.js` sonrasında HTML/manifestte aynı sırada yer alır; 23 script ve tek HTML üretimi doğrulandı. 12 yeni testle toplam 330 test geçti. Chrome’da boş tek HTML örneğine 286 hesap ekleme (280→566 satır), tekrar yükleme, 153 alt hesap adları, tamamlanmamış fiş taslağının korunması ve bölünmüş sürümde çakışma halinde 284 satırın değişmemesi doğrulandı. 594 pikselde sayfa dışına taşma ve konsol hatası yok. Gerçek kullanıcı kayıtlarında yükleme yapılmadı.
+
 ## Hesap Ekstresi miktar ayrıntıları
 
 Miktar (Ayrıntı) Göster kutucuğu Hesap Ekstresi’ndedir; Hesap Planı’na eklenen kutucuk/sütunlar ve bunlara özel hesaplama kodu kaldırılmış, önceki görünüm geri getirilmiştir. Ekstre başlangıçta yedi sütun gösterir; kutucuk işaretlenince Miktar ve Miktar Bakiye ile dokuz sütuna geçer. Miktar satırdaki kayıtlı değerdir; Miktar Bakiye tarih/fiş sırasında hesabın normal borç/alacak yönüne göre ilerler. Ana hesap ekstresi alt hesap hareketlerini de kapsar. Tarih aralığı varsa para ve miktar bakiyeleri aynı aralıkta sıfırdan hesaplanır. Toplam satırında miktar toplamı ve son miktar bakiyesi yer alır.
@@ -276,6 +284,7 @@ Bu tercih, mevcut global fonksiyonları, inline olayları ve başlatma sırasın
 | `assets/js/data-transfer.js` | Fiş/hesap planı TSV aktarımı ve fiş temizleme |
 | `assets/js/templates.js` | Fiş dengeleme, işlem şablonları ve stok maliyet hesabı |
 | `assets/js/voucher-list.js` | Kayıtlı fiş listesi, sıralama ve fişe gitme |
+| `assets/js/example-account-plan.js` | Sabit 286 alt hesap şablonu, çakışma kontrolü ve koruyarak yükleme |
 | `assets/js/accounts-ui.js` | Hesap planı penceresi, arama, ekleme/güncelleme/silme ve yapıştırma |
 | `assets/js/navigation.js` | Klavye, odak, sayfadan ayrılma ve açılır bölümler |
 | `assets/js/bootstrap.js` | Ana ekran olaylarının bağlanması ve başlangıç |
@@ -313,7 +322,7 @@ Fiş TSV yedeği bütün uygulama durumunun tam yedeği değildir. Tüm hesap pl
 
 ## Doğrulama kaydı
 
-`npm run verify` içinde 318 test bulunur. İlk 30 kontrol orijinal, bölünmüş ve yeniden üretilmiş tek HTML sürümlerini karşılaştırır. Ayrıca 44 KDV, 20 yevmiye/fişe geçiş, 14 Büyük Defter, 18 Toplu Yazdır, 16 fiş silme, 8 girişsiz yedek, 18 Bilanço 14 Gelir Tablosu 62 SMM ve 26 SMM şablon kontrolü vardır. Ayrıca 20 Hesap Ekstresi, 2 mizan–ekstre geçişi ve 26 Ayarlar kontrolü bulunur.
+`npm run verify` içinde 330 test bulunur. İlk 30 kontrol orijinal, bölünmüş ve yeniden üretilmiş tek HTML sürümlerini karşılaştırır. Ayrıca 44 KDV, 20 yevmiye/fişe geçiş, 14 Büyük Defter, 18 Toplu Yazdır, 16 fiş silme, 8 girişsiz yedek, 18 Bilanço 14 Gelir Tablosu 62 SMM ve 26 SMM şablon kontrolü vardır. Ayrıca 12 sabit örnek hesap planı, 20 Hesap Ekstresi, 2 mizan–ekstre geçişi ve 26 Ayarlar kontrolü bulunur.
 
 - Türkçe/ABD tutar girişi ve tarih dönüşümü.
 - Hesap ailesi toplamları, bakiye, ana/alt hesap hareket kısıtları.

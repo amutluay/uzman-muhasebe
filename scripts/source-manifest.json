@@ -25,6 +25,7 @@
       "assets/js/templates.js",
       "assets/js/voucher-list.js",
       "assets/js/accounts-ui.js",
+      "assets/js/example-account-plan.js",
       "assets/js/navigation.js",
       "assets/js/bootstrap.js",
       "assets/js/compatibility.js"
